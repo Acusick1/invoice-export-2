@@ -7,7 +7,8 @@ spreadsheet.
 
     node src/index.js data/invoices.json data/customers.json > export.csv
 
-You get one row per invoice line. Draft invoices are left out.
+You get one row per invoice line. Draft invoices are left out. Each row says
+which currency its amounts are in, and dates are written as `YYYY-MM-DD`.
 
 ## Input
 
