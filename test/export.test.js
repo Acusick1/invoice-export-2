@@ -34,3 +34,17 @@ test('leaves drafts out', () => {
 test('refuses an invoice with no lines', () => {
   assert.throws(() => exportInvoices([invoice({ lines: [] })], customers), /no lines/);
 });
+
+test('says which currency each row is in', () => {
+  const csv = exportInvoices([invoice(), invoice({ number: 'INV-2', currency: 'GBP' })], customers);
+  assert.ok(csv.startsWith('Invoice,Customer,Country,Status,Currency,Issued,'), csv);
+  const [eur, gbp] = dataLines(csv);
+  assert.ok(eur.includes(',sent,EUR,'), eur);
+  assert.ok(gbp.includes(',sent,GBP,'), gbp);
+});
+
+test('writes issue and due dates as plain YYYY-MM-DD', () => {
+  const [row] = dataLines(exportInvoices([invoice()], customers));
+  assert.ok(row.includes(',EUR,2026-11-02,2026-12-02,Cabling,'), row);
+  assert.ok(!row.includes('T00:00'), row);
+});

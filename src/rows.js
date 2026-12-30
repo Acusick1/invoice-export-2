@@ -5,6 +5,7 @@ export const HEADER = [
   'Customer',
   'Country',
   'Status',
+  'Currency',
   'Issued',
   'Due',
   'Description',
@@ -14,6 +15,9 @@ export const HEADER = [
   'Tax',
   'Gross',
 ];
+
+// Spreadsheets read a plain YYYY-MM-DD as a date; a full ISO timestamp they don't.
+const dateOnly = (value) => String(value).slice(0, 10);
 
 export function buildRows(invoices, customers) {
   let rows = [];
@@ -29,8 +33,9 @@ export function buildRows(invoices, customers) {
           customer ? customer.name : invoice.customerId,
           customer?.country ?? '',
           invoice.status,
-          invoice.issuedAt,
-          invoice.dueAt,
+          invoice.currency,
+          dateOnly(invoice.issuedAt),
+          dateOnly(invoice.dueAt),
           line.description,
           line.quantity,
           toDecimal(line.unitPrice),
