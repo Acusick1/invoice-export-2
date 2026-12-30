@@ -1,0 +1,15 @@
+[
+  {
+    "number": "INV-3001", "customerId": "c1", "status": "sent", "currency": "GBP",
+    "issuedAt": "2026-11-02T00:00:00.000Z", "dueAt": "2026-12-02T00:00:00.000Z",
+    "lines": [
+      { "description": "Site survey", "quantity": 1, "unitPrice": 42000, "taxRate": 0.2 },
+      { "description": "Cabling, per metre", "quantity": 35, "unitPrice": 180, "taxRate": 0.2 }
+    ]
+  },
+  {
+    "number": "INV-3002", "customerId": "c2", "status": "paid", "currency": "EUR",
+    "issuedAt": "2026-11-09T00:00:00.000Z", "dueAt": "2026-12-09T00:00:00.000Z",
+    "lines": [{ "description": "Annual support", "quantity": 1, "unitPrice": 96000, "taxRate": 0 }]
+  }
+]
